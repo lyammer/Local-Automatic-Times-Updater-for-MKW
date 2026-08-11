@@ -19,7 +19,7 @@ async function addPopup(text, type) {
   let btn = document.createElement("button");
   btn.innerHTML = "×";
   btn.addEventListener("click",function(){
-    btn.parentElement.remove(self);
+    nthPopup.remove();
   });
 
   let p = document.createElement("p");
@@ -132,10 +132,18 @@ addEventListener("keydown", function (evt) {
 });
 
 document.getElementById("mkwppUpdaterButton").addEventListener("click",function(){
+  if (
+    userData == undefined ||
+    userData.mkwppUser == undefined ||
+    userData.chadUser == undefined
+  ) {
+    addPopup("Please save a valid Chadsoft and MKWPP profile first","err");
+    return;
+  }
   addPopup("Started MKWPP Updater","ok");
   invoke("mkwpp_mode", {mkwppId: userData.mkwppUser.split("=")[1], chadsoftId: userData.chadUser.split("players/")[1].split(".")[0]}).then(r=>{
     for (let i of r) {
-      if (i.contains("must") || i.contains("Sorry") || i.contains("Unknown") || i.contains("down")) {
+      if (i.includes("must") || i.includes("Sorry") || i.includes("Unknown") || i.includes("down")) {
         addPopup(i,"err");
       } else {
         addPopup(i,"ok");
